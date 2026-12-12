@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report an Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>College Lost and Found Portal</h1>
+</header>
+
+<div class="container">
+    <h2>Report an Item</h2>
+
+    <form method="POST" action="/report">
+        <label>Report Type:</label><br><br>
+
+        <select name="item_type" required>
+            <option value="">Select Type</option>
+            <option value="Lost">Lost Item</option>
+            <option value="Found">Found Item</option>
+        </select>
+
+        <br><br>
+
+        <label>Item Name:</label><br><br>
+        <input type="text" name="item_name" placeholder="Enter item name" required>
+
+        <br><br>
+
+        <label>Description:</label><br><br>
+        <textarea name="description" placeholder="Describe your item" required></textarea>
+
+        <br><br>
+
+        <label>Location:</label><br><br>
+        <input type="text" name="location" placeholder="Where was it lost/found?" required>
+
+        <br><br>
+
+        <label>Contact Number:</label><br><br>
+        <input type="tel" name="contact" placeholder="Enter contact number" required>
+
+        <br><br>
+
+        <button type="submit">Submit Report</button>
+    </form>
+
+    <a href="/">Back to Home</a>
+</div>
+
+</body>
+</html>
