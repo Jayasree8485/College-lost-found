@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Lost and Found Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>College Lost and Found Portal</h1>
+    <p>Your belongings, our priority!</p>
+</header>
+
+<div class="container">
+
+    <h2>Welcome to Our Portal</h2>
+    <p>Lost something in college? Find your belongings here.</p>
+
+    <a href="/report"><button>Report Lost / Found Item</button></a>
+
+    <h2>Recent Reports</h2>
+
+    {% for item in items %}
+        <div class="item-card">
+            <h3>{{ item['item_name'] }}</h3>
+            <p>Type: {{ item['item_type'] }}</p>
+            <p>Description: {{ item['description'] }}</p>
+            <p>Location: {{ item['location'] }}</p>
+            <p>Contact: {{ item['contact'] }}</p>
+        </div>
+    {% else %}
+        <p>No reports available yet.</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
